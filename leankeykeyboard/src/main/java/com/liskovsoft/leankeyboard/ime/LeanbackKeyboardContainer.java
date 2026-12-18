@@ -126,6 +126,7 @@ public class LeanbackKeyboardContainer {
     private boolean mSuggestionsEnabled;
     private boolean mForceDisableSuggestions;
     private Keyboard mSymKeyboard;
+    private Keyboard mEmojiKeyboard;
     private KeyFocus mTempKeyInfo = new KeyFocus();
     private PointF mTempPoint = new PointF();
     private boolean mTouchDown = false;
@@ -920,8 +921,13 @@ public class LeanbackKeyboardContainer {
 
     public void onModeChangeClick() {
         dismissMiniKeyboard();
-        if (mMainKeyboardView.getKeyboard().equals(mSymKeyboard)) {
+        if (mMainKeyboardView.getKeyboard().equals(mEmojiKeyboard)) {
             mMainKeyboardView.setKeyboard(mInitialMainKeyboard);
+        } else if (mMainKeyboardView.getKeyboard().equals(mSymKeyboard)) {
+            if (mEmojiKeyboard == null) {
+                mEmojiKeyboard = new Keyboard(mContext, R.xml.sym_emoji);
+            }
+            mMainKeyboardView.setKeyboard(mEmojiKeyboard);
         } else {
             mMainKeyboardView.setKeyboard(mSymKeyboard);
         }
