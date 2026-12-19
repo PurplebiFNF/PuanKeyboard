@@ -18,6 +18,9 @@ public final class LeanKeyPreferences {
     private static final String SUGGESTIONS_ENABLED = "suggestionsEnabled";
     private static final String CYCLIC_NAVIGATION_ENABLED = "cyclicNavigationEnabled";
     private static final String AUTODETECT_LAYOUT = "autodetectLayout";
+    private static final String TYPING_MODE_ABC = "typingModeAbc";
+    private static final String TYPING_MODE_SYMBOLS = "typingModeSymbols";
+    private static final String TYPING_MODE_EMOJI = "typingModeEmoji";
     private static LeanKeyPreferences sInstance;
     private final Context mContext;
     private SharedPreferences mPrefs;
@@ -115,5 +118,29 @@ public final class LeanKeyPreferences {
 
     public boolean getAutodetectLayout() {
         return mPrefs.getBoolean(AUTODETECT_LAYOUT, false);
+    }
+
+    public boolean isTypingModeAbcEnabled() {
+        return mPrefs.getBoolean(TYPING_MODE_ABC, true);
+    }
+
+    public void setTypingModeAbcEnabled(boolean enabled) {
+        mPrefs.edit().putBoolean(TYPING_MODE_ABC, enabled).apply();
+    }
+
+    public boolean isTypingModeSymbolsEnabled() {
+        return mPrefs.getBoolean(TYPING_MODE_SYMBOLS, true);
+    }
+
+    public void setTypingModeSymbolsEnabled(boolean enabled) {
+        mPrefs.edit().putBoolean(TYPING_MODE_SYMBOLS, enabled).apply();
+    }
+
+    public boolean isTypingModeEmojiEnabled() {
+        return mPrefs.getBoolean(TYPING_MODE_EMOJI, true);
+    }
+
+    public void setTypingModeEmojiEnabled(boolean enabled) {
+        mPrefs.edit().putBoolean(TYPING_MODE_EMOJI, enabled).apply();
     }
 }

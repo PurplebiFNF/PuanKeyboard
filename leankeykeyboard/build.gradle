@@ -19,11 +19,11 @@ android {
     buildToolsVersion project.properties.buildToolsVersion
 
     defaultConfig {
-        applicationId "org.liskovsoft.leankeykeyboard.pro"
+        applicationId "com.puankey.purplebi"
         minSdkVersion project.properties.minSdkVersion
         targetSdkVersion project.properties.targetSdkVersion
-        versionCode 205
-        versionName "6.1.35"
+        versionCode 206
+        versionName "P-1.0.1"
 
         testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
 
@@ -40,7 +40,7 @@ android {
     // https://stackoverflow.com/questions/18332474/how-to-set-versionname-in-apk-filename-using-gradle
     applicationVariants.all { variant ->
         variant.outputs.each { output ->
-            def project = "LeanKeyboard"
+            def project = "PuanKeyboard"
             // Latest gradle fix: https://stackoverflow.com/questions/62075122/no-such-property-variantconfiguration-for-class
             def buildType = variant.buildType.name.take(1)
             def version = variant.versionName
@@ -67,7 +67,7 @@ android {
             applicationId "org.liskovsoft.androidtv.rukeyboard"
         }
         origin {
-            applicationId "com.liskovsoft.leankeyboard"
+            applicationId "com.puankey.purplebi"
         }
     }
 }

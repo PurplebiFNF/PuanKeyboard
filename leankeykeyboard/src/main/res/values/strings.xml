@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="ime_name" translatable="false">LeanKeyboard</string>
-    <string name="ime_service_name" translatable="false">LeanKeyboard</string>
+    <string name="ime_name" translatable="false">PuanKeyboard</string>
+    <string name="ime_service_name" translatable="false">PuanKeyboard</string>
     <string name="word_separators">" .,;:!?
         ()[]*&amp;@{}/&lt;>_+=|"
     </string>
@@ -36,6 +36,12 @@
     <string name="kb_settings_desc">Keyboard Settings</string>
     <string name="activate_keyboard">Activate Keyboard</string>
     <string name="change_layout">Change Layout</string>
+    <string name="typing_mode">Typing mode</string>
+    <string name="typing_mode_desc">Choose which keyboard modes are available</string>
+    <string name="typing_mode_abc">ABC</string>
+    <string name="typing_mode_symbols">Symbol set 1</string>
+    <string name="typing_mode_emoji">Emoji</string>
+    <string name="typing_mode_at_least_one">Keep at least one typing mode selected</string>
     <string name="enable_kb_in_system_prefs">You need to enable %s in System Preferences</string>
     <string name="about">About</string>
     <string name="about_desc">About Application</string>

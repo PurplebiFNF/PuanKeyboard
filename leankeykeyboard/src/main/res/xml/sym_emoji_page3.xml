@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Keyboard xmlns:android="http://schemas.android.com/apk/res/android"
+    android:keyWidth="@dimen/key_width"
+    android:keyHeight="@dimen/key_height"
+    android:horizontalGap="@dimen/keyboard_horizontal_gap"
+    android:verticalGap="@dimen/keyboard_vertical_gap">
+    <Row>
+        <Key android:codes="128054" android:keyEdgeFlags="left" android:keyLabel="🐶" />
+        <Key android:codes="128049" android:keyLabel="🐱" />
+        <Key android:codes="128047" android:keyLabel="🐯" />
+        <Key android:codes="128059" android:keyLabel="🐻" />
+        <Key android:codes="128060" android:keyLabel="🐼" />
+        <Key android:codes="128055" android:keyLabel="🐷" />
+        <Key android:codes="128046" android:keyLabel="🐮" />
+        <Key android:codes="128057" android:keyLabel="🐹" />
+        <Key android:codes="128048" android:keyLabel="🐰" />
+        <Key android:codes="128020" android:keyLabel="🐔" />
+        <Key android:codes="128038" android:keyEdgeFlags="right" android:keyLabel="🐦" />
+    </Row>
+    <Row>
+        <Key android:codes="127939" android:keyEdgeFlags="left" android:keyLabel="🏃" />
+        <Key android:codes="9917" android:keyLabel="⚽" />
+        <Key android:codes="127936" android:keyLabel="🏀" />
+        <Key android:codes="127944" android:keyLabel="🏈" />
+        <Key android:codes="127951" android:keyLabel="🏏" />
+        <Key android:codes="127942" android:keyLabel="🏆" />
+        <Key android:codes="127908" android:keyLabel="🎤" />
+        <Key android:codes="127925" android:keyLabel="🎵" />
+        <Key android:codes="127926" android:keyLabel="🎶" />
+        <Key android:codes="127911" android:keyLabel="🎧" />
+        <Key android:codes="127934" android:keyEdgeFlags="right" android:keyLabel="🎾" />
+    </Row>
+    <Row>
+        <Key android:codes="128663" android:keyEdgeFlags="left" android:keyLabel="🚗" />
+        <Key android:codes="128640" android:keyLabel="🚀" />
+        <Key android:codes="9992" android:keyLabel="✈" />
+        <Key android:codes="127956" android:keyLabel="🏔" />
+        <Key android:codes="127984" android:keyLabel="🏰" />
+        <Key android:codes="127968" android:keyLabel="🏠" />
+        <Key android:codes="128187" android:keyLabel="💻" />
+        <Key android:codes="128241" android:keyLabel="📱" />
+        <Key android:codes="128214" android:keyLabel="📖" />
+        <Key android:codes="128221" android:keyLabel="📝" />
+        <Key android:codes="128230" android:keyEdgeFlags="right" android:keyLabel="📦" />
+    </Row>
+    <Row android:rowEdgeFlags="bottom">
+        <Key android:codes="128273" android:keyEdgeFlags="left" android:keyLabel="🔑" />
+        <Key android:codes="128274" android:keyLabel="🔒" />
+        <Key android:codes="128161" android:keyLabel="💡" />
+        <Key android:codes="128295" android:keyLabel="🔧" />
+        <Key android:codes="128296" android:keyLabel="🔨" />
+        <Key android:codes="128187" android:keyLabel="💻" />
+        <Key android:codes="128276" android:keyLabel="🔔" />
+        <Key android:codes="128226" android:keyLabel="📢" />
+        <Key android:codes="128204" android:keyLabel="📌" />
+        <Key android:codes="128278" android:keyLabel="🔖" />
+        <Key android:codes="128279" android:keyEdgeFlags="right" android:keyLabel="🔗" />
+    </Row>
+    <Row android:rowEdgeFlags="bottom">
+        <Key android:codes="-2" android:keyEdgeFlags="left" android:keyLabel="@string/keyboardview_keycode_mode_change" android:keyIcon="@drawable/ic_ime_alphabet" />
+        <Key android:codes="-1" android:keyLabel="@string/keyboardview_keycode_shift" android:keyIcon="@drawable/ic_ime_shift_off" />
+        <Key android:codes="-9" android:keyLabel="@string/keyboardview_keycode_lang" android:keyIcon="@drawable/ic_ime_world" />
+        <Key android:keyWidth="@dimen/space_key_width" android:codes="32" android:keyLabel="@string/keyboardview_keycode_space" android:keyIcon="@drawable/ic_ime_space" />
+        <Key android:codes="-5" android:keyLabel="@string/keyboardview_keycode_delete" android:keyIcon="@drawable/ic_ime_delete" />
+        <Key android:codes="-3" android:keyLabel="◀" />
+        <Key android:codes="-4" android:keyEdgeFlags="right" android:keyLabel="▶" />
+    </Row>
+</Keyboard>

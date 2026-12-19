@@ -305,9 +305,15 @@ public class LeanbackKeyboardController implements LeanbackKeyboardContainer.Voi
                 mInputListener.onEntry(InputListener.ENTRY_TYPE_BACKSPACE, LeanbackKeyboardView.SHIFT_OFF, null);
                 return;
             case LeanbackKeyboardView.KEYCODE_RIGHT:
+                if (mContainer.onEmojiPageClick(true)) {
+                    return;
+                }
                 mInputListener.onEntry(InputListener.ENTRY_TYPE_RIGHT, LeanbackKeyboardView.SHIFT_OFF, null);
                 return;
             case LeanbackKeyboardView.KEYCODE_LEFT:
+                if (mContainer.onEmojiPageClick(false)) {
+                    return;
+                }
                 mInputListener.onEntry(InputListener.ENTRY_TYPE_LEFT, LeanbackKeyboardView.SHIFT_OFF, null);
                 return;
             case LeanbackKeyboardView.KEYCODE_SYM_TOGGLE:

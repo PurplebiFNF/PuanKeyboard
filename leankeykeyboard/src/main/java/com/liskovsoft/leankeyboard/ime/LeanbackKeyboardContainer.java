@@ -126,7 +126,8 @@ public class LeanbackKeyboardContainer {
     private boolean mSuggestionsEnabled;
     private boolean mForceDisableSuggestions;
     private Keyboard mSymKeyboard;
-    private Keyboard mEmojiKeyboard;
+    private Keyboard[] mEmojiKeyboards;
+    private int mEmojiPage;
     private KeyFocus mTempKeyInfo = new KeyFocus();
     private PointF mTempPoint = new PointF();
     private boolean mTouchDown = false;
@@ -921,16 +922,28 @@ public class LeanbackKeyboardContainer {
 
     public void onModeChangeClick() {
         dismissMiniKeyboard();
-        if (mMainKeyboardView.getKeyboard().equals(mEmojiKeyboard)) {
-            mMainKeyboardView.setKeyboard(mInitialMainKeyboard);
-        } else if (mMainKeyboardView.getKeyboard().equals(mSymKeyboard)) {
-            if (mEmojiKeyboard == null) {
-                mEmojiKeyboard = new Keyboard(mContext, R.xml.sym_emoji);
-            }
-            mMainKeyboardView.setKeyboard(mEmojiKeyboard);
-        } else {
-            mMainKeyboardView.setKeyboard(mSymKeyboard);
+        List<Keyboard> keyboards = getEnabledTypingKeyboards();
+        int currentIndex = getTypingKeyboardIndex(mMainKeyboardView.getKeyboard(), keyboards);
+        if (currentIndex < 0) {
+            currentIndex = 0;
         }
+        Keyboard nextKeyboard = keyboards.get((currentIndex + 1) % keyboards.size());
+        if (isEmojiKeyboard(nextKeyboard)) {
+            mEmojiPage = getEmojiPageIndex(nextKeyboard);
+        }
+        mMainKeyboardView.setKeyboard(nextKeyboard);
+        resetFocusCursor();
+    }
+
+    public boolean onEmojiPageClick(boolean next) {
+        if (!isEmojiKeyboard(mMainKeyboardView.getKeyboard())) {
+            return false;
+        }
+
+        mEmojiPage = (mEmojiPage + (next ? 1 : mEmojiKeyboards.length - 1)) % mEmojiKeyboards.length;
+        mMainKeyboardView.setKeyboard(mEmojiKeyboards[mEmojiPage]);
+        resetFocusCursor();
+        return true;
     }
 
     public void onPeriodEntry() {
@@ -996,7 +1009,7 @@ public class LeanbackKeyboardContainer {
         }
 
         mKeyboardsContainer.setLayoutParams(params);
-        mMainKeyboardView.setKeyboard(mInitialMainKeyboard);
+        mMainKeyboardView.setKeyboard(getFirstEnabledTypingKeyboard());
         mVoiceButtonView.setMicEnabled(mVoiceEnabled);
         resetVoice();
         dismissMiniKeyboard();
@@ -1182,10 +1195,9 @@ public class LeanbackKeyboardContainer {
         } else {
             mInitialMainKeyboard = nextKeyboard.abcKeyboard;
             mAbcKeyboard = nextKeyboard.abcKeyboard;
-            mMainKeyboardView.setKeyboard(nextKeyboard.abcKeyboard);
-
             mSymKeyboard = nextKeyboard.symKeyboard;
             mNumKeyboard = nextKeyboard.numKeyboard;
+            mMainKeyboardView.setKeyboard(getFirstEnabledTypingKeyboard());
         }
     }
 
@@ -1194,10 +1206,9 @@ public class LeanbackKeyboardContainer {
         KeyboardData keyboard = mKeyboardManager.get();
         mInitialMainKeyboard = keyboard.abcKeyboard;
         mAbcKeyboard = keyboard.abcKeyboard;
-        mMainKeyboardView.setKeyboard(keyboard.abcKeyboard);
-
         mSymKeyboard = keyboard.symKeyboard;
         mNumKeyboard = keyboard.numKeyboard;
+        mMainKeyboardView.setKeyboard(getFirstEnabledTypingKeyboard());
 
         mThemeManager.updateKeyboardTheme();
     }
@@ -1253,6 +1264,89 @@ public class LeanbackKeyboardContainer {
 
     public void onLangKeyClick() {
         switchToNextKeyboard();
+    }
+
+    private Keyboard getFirstEnabledTypingKeyboard() {
+        List<Keyboard> keyboards = getEnabledTypingKeyboards();
+        Keyboard keyboard = keyboards.get(0);
+        if (isEmojiKeyboard(keyboard)) {
+            mEmojiPage = getEmojiPageIndex(keyboard);
+        }
+        return keyboard;
+    }
+
+    private List<Keyboard> getEnabledTypingKeyboards() {
+        LeanKeyPreferences prefs = LeanKeyPreferences.instance(mContext);
+        List<Keyboard> keyboards = new ArrayList<>();
+
+        if (prefs.isTypingModeAbcEnabled()) {
+            keyboards.add(mAbcKeyboard);
+        }
+        if (prefs.isTypingModeSymbolsEnabled()) {
+            keyboards.add(mSymKeyboard);
+        }
+        if (prefs.isTypingModeEmojiEnabled()) {
+            keyboards.add(getEmojiKeyboard(0));
+        }
+
+        if (keyboards.isEmpty()) {
+            keyboards.add(mAbcKeyboard);
+        }
+
+        return keyboards;
+    }
+
+    private int getTypingKeyboardIndex(Keyboard keyboard, List<Keyboard> keyboards) {
+        if (isEmojiKeyboard(keyboard)) {
+            for (int i = 0; i < keyboards.size(); i++) {
+                if (isEmojiKeyboard(keyboards.get(i))) {
+                    return i;
+                }
+            }
+        } else {
+            for (int i = 0; i < keyboards.size(); i++) {
+                if (keyboard.equals(keyboards.get(i))) {
+                    return i;
+                }
+            }
+        }
+
+        return -1;
+    }
+
+    private int getEmojiPageIndex(Keyboard keyboard) {
+        for (int i = 0; i < mEmojiKeyboards.length; i++) {
+            if (keyboard.equals(mEmojiKeyboards[i])) {
+                return i;
+            }
+        }
+        return 0;
+    }
+
+    private boolean isEmojiKeyboard(Keyboard keyboard) {
+        if (mEmojiKeyboards == null) {
+            return false;
+        }
+
+        for (Keyboard emojiKeyboard : mEmojiKeyboards) {
+            if (keyboard.equals(emojiKeyboard)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private Keyboard getEmojiKeyboard(int page) {
+        if (mEmojiKeyboards == null) {
+            mEmojiKeyboards = new Keyboard[] {
+                    new Keyboard(mContext, R.xml.sym_emoji),
+                    new Keyboard(mContext, R.xml.sym_emoji_page2),
+                    new Keyboard(mContext, R.xml.sym_emoji_page3)
+            };
+        }
+
+        return mEmojiKeyboards[page];
     }
 
     public void onClipboardClick(InputListener listener) {
